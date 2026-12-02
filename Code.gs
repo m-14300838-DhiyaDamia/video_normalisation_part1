@@ -65,6 +65,6 @@ function doGet(e) {
   if (a !== 'board') return ContentService.createTextOutput('ok');
   const data = sheet_().getDataRange().getValues().slice(1);
   const rows = data.map(r => ({ matric: r[1], name: r[2], section: r[3], avatar: r[4], xp: r[5], solved: r[8], of: r[9] }))
-    .sort((a, b) => b.xp - a.xp).slice(0, 20);
+    .sort((a, b) => b.xp - a.xp);   // semua pelajar (tiada had 20)
   return ContentService.createTextOutput(JSON.stringify({ rows: rows })).setMimeType(ContentService.MimeType.JSON);
 }
